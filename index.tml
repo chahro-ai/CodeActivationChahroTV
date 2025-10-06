@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>تفعيل Chahro TV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        :root {
+            --primary-blue: #0A84FF;
+            --primary-purple: #5856d6;
+            --primary-orange: #FF9500;
+            --primary-bg: #000000;
+            --secondary-bg: #1C1C1E;
+            --tertiary-bg: #2C2C2E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #EBEBF599;
+            --text-tertiary: #8E8E93;
+            --glass-tint: rgba(28, 28, 30, 0.85);
+            --border-color: rgba(84, 84, 88, 0.65);
+            --transition-fast: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 20px;
+            --font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            --success-color: #34C759;
+        }
+
+        html, body {
+            height: 100%; margin: 0; padding: 0;
+            font-family: var(--font-family); background: var(--primary-bg);
+            color: var(--text-primary);
+            background: linear-gradient(-45deg, #0d0d1a, #1a0a2e, #0d0d1a, #0a1a2e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .generator-container {
+            width: 100%; max-width: 520px;
+            background: var(--glass-tint);
+            backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            border-radius: calc(var(--border-radius) + 12px);
+            padding: 40px 35px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.95); opacity: 0;
+            animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        @keyframes pop-in { to { transform: scale(1); opacity: 1; } }
+
+        .logo-icon {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 20px rgba(88, 86, 214, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+            margin: 0 auto 25px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 25px rgba(88, 86, 214, 0.6); }
+        }
+
+        .generator-header h2 {
+            margin: 0; font-size: 30px; font-weight: 800;
+        }
+        .generator-header p {
+            margin: 12px 0 35px 0;
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        #generated-code-display {
+            font-family: 'SF Mono', 'Courier New', Courier, monospace;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(0,0,0,0.25);
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            border: 2px dashed var(--border-color);
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        #generated-code-display.has-code {
+            color: var(--success-color);
+            border-color: var(--success-color);
+            border-style: solid;
+            text-shadow: 0 0 15px rgba(52, 199, 89, 0.6);
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(52, 199, 89, 0.3), inset 0 0 10px rgba(52, 199, 89, 0.1); }
+            to { box-shadow: 0 0 20px rgba(52, 199, 89, 0.5), inset 0 0 20px rgba(52, 199, 89, 0.2); }
+        }
+        
+        /* تأثير التوهج الأسطوري الجديد */
+        @keyframes epic-glow {
+            from {
+                box-shadow: 0 0 15px rgba(255, 149, 0, 0.5), inset 0 0 15px rgba(255, 149, 0, 0.2);
+                text-shadow: 0 0 20px rgba(255, 149, 0, 0.8);
+            }
+            to {
+                box-shadow: 0 0 30px rgba(255, 149, 0, 0.8), inset 0 0 30px rgba(255, 149, 0, 0.4);
+                text-shadow: 0 0 30px rgba(255, 149, 0, 1);
+            }
+        }
+        
+        /* تطبيق التأثير على الكود الأسطوري */
+        #generated-code-display.has-code.tier-epic {
+            color: var(--primary-orange);
+            border-color: var(--primary-orange);
+            animation: epic-glow 1.2s ease-in-out infinite alternate;
+        }
+
+        .win-message {
+            margin: 0; font-weight: 700; font-size: 16px;
+            opacity: 0; transition: all 0.5s;
+            max-height: 0; overflow: hidden;
+            line-height: 1.6; padding: 0 18px;
+            border-radius: 12px;
+            border-right-width: 4px;
+            border-right-style: solid;
+        }
+        .win-message.visible {
+            opacity: 1;
+            max-height: 100px;
+            margin-top: 20px;
+            padding: 12px 18px;
+        }
+        .win-message.tier-common { color: var(--primary-blue); border-color: var(--primary-blue); background: rgba(10, 132, 255, 0.1); }
+        .win-message.tier-rare { color: var(--primary-purple); border-color: var(--primary-purple); background: rgba(88, 86, 214, 0.1); }
+        .win-message.tier-epic { color: var(--primary-orange); border-color: var(--primary-orange); background: rgba(255, 149, 0, 0.1); }
+
+        #try-again-message {
+            color: var(--text-tertiary);
+            font-size: 14px;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .action-button {
+            height: 56px; padding: 0 24px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            border: none; border-radius: 14px; color: white;
+            font-size: 17px; font-weight: 700; cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 15px rgba(88, 86, 214, 0.4);
+        }
+        
+        .action-button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+        .action-button:active { transform: scale(0.96); box-shadow: 0 2px 10px rgba(88, 86, 214, 0.3); }
+        .action-button:disabled { background: var(--tertiary-bg); color: var(--text-tertiary); cursor: not-allowed; box-shadow: none; transform: none; filter: none; }
+        
+        .copy-button {
+            background: var(--secondary-bg);
+            border: 1.5px solid var(--border-color);
+            box-shadow: none;
+        }
+        .copy-button.copied {
+            background: linear-gradient(135deg, var(--success-color), #28a745);
+            border-color: var(--success-color);
+        }
+
+        .progress-container {
+            width: 100%; height: 6px;
+            background-color: var(--tertiary-bg);
+            border-radius: 10px; margin-top: 30px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple), var(--primary-blue));
+            background-size: 200% 100%;
+            border-radius: 10px;
+            transition: width 0.1s linear;
+            animation: shimmer 2s linear infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        .copyright {
+            position: fixed; bottom: 20px; left: 0;
+            width: 100%; text-align: center;
+            color: var(--text-tertiary);
+            font-size: 13px; z-index: 5; font-weight: 600;
+        }
+        .hidden { display: none; }
+        .spinner { border: 3px solid rgba(255, 255, 255, 0.3); border-top-color: #fff; border-radius: 50%; width: 22px; height: 22px; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 520px) {
+            .generator-container { padding: 35px 25px; }
+            #generated-code-display { font-size: 17px; }
+            .action-buttons { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="generator-container">
+        <div class="logo-icon">
+            <i data-feather="tv" style="width: 32px; height: 32px; color: white;"></i>
+        </div>
+
+        <div class="generator-header">
+            <h2>تفعيل Chahro TV</h2>
+            <p>اضغط على الزر للحصول على كود تفعيل بمدة عشوائية!</p>
+        </div>
+        
+        <div id="generated-code-display" aria-live="polite">حظك في انتظارك...</div>
+        
+        <p id="win-message" class="win-message" aria-live="polite"></p>
+        <p id="try-again-message"></p>
+
+        <div class="action-buttons">
+            <button id="generate-btn" class="action-button">
+                <span id="generate-btn-text"><i data-feather="zap"></i>جرّب حظك</span>
+                <div class="spinner hidden"></div>
+            </button>
+            <button id="copy-btn" class="action-button copy-button" disabled>
+                <i data-feather="copy"></i>
+                <span id="copy-btn-text">نسخ</span>
+            </button>
+        </div>
+
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+    </div>
+
+    <p class="copyright">
+        © 2025 ChahroMatch TV - جميع الحقوق محفوظة
+    </p>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- DOM ELEMENTS ---
+    const codeDisplay = document.getElementById('generated-code-display');
+    const generateBtn = document.getElementById('generate-btn');
+    const generateBtnText = document.getElementById('generate-btn-text');
+    const generateSpinner = generateBtn.querySelector('.spinner');
+    const copyBtn = document.getElementById('copy-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+    const winMessage = document.getElementById('win-message');
+    const tryAgainMessage = document.getElementById('try-again-message');
+    const progressBar = document.getElementById('progress-bar');
+    
+    // --- STATE & CONFIG ---
+    let masterCodes = [];
+    let nextCodeIndex = 0;
+    const generationDuration = 8000; // 8 seconds
+    let typingInterval;
+
+    // --- CODE GENERATION & LUCK SYSTEM ---
+    
+    const predefinedCodes = [
+        // --- 100 CODES - 7 DAYS (Common) ---
+        { code: 'Chahro/W8XE4K1Y/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W1L9S7G5/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W4R2B0T8/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W7V5M3P1/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W0Z8N6C4/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W3A1F9H7/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W6D4I2K0/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W9G7J5L3/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W2H0K8M6/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W5K3N1O9/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WABC1234/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WDEF5678/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WGHI9012/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WJKL3456/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WMNO7890/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WPQR1122/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WSTU3344/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WVWX5566/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WYZ7788A/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WBCD9900/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WFGH2211/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WJK4433B/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WNPQ6655/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WTVW8877/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WXYZ1010/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WA1B2C3D/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WE4F5G6H/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WI7J8K9L/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WM0N1O2P/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WQ3R4S5T/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WU6V7W8X/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WY9Z0A1B/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WC2D3E4F/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WG5H6I7J/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WK8L9M0N/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WO1P2Q3R/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WS4T5U6V/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WW7X8Y9Z/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W0A1B2C3/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WD4E5F6G/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WH7I8J9K/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WL0M1N2O/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WP3Q4R5S/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WT6U7V8W/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WX9Y0Z1A/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WB2C3D4E/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WF5G6H7I/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WJ8K9L0M/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WN1O2P3Q/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WR4S5T6U/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WV7W8X9Y/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WZ0A1B2C/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WD3E4F5G/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WH6I7J8K/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WL9M0N1O/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WP2Q3R4S/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WT5U6V7W/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WX8Y9Z0A/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WB1C2D3E/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WF4G5H6I/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WJ7K8L9M/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WN0O1P2Q/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WR3S4T5U/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WV6W7X8Y/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WZ9A0B1C/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WD2E3F4G/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WH5I6J7K/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WL8M9N0O/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WP1Q2R3S/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WT4U5V6W/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WX7Y8Z9A/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W0B1C2D3/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WE4F5G6Z/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WI7J8K9X/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WM0N1O2Y/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WQ3R4S5V/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WU6V7W8U/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WY9Z0A1T/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WC2D3E4S/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WG5H6I7R/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WK8L9M0Q/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WO1P2Q3P/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WS4T5U6O/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WW7X8Y9N/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/W0A1B2C2/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WD4E5F61/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WH7I8J93/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WL0M1N24/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WP3Q4R55/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WT6U7V86/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WX9Y0Z17/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WB2C3D48/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WF5G6H79/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WJ8K9L0K/TV', duration: '7 أيام', tier: 'common' },
+        { code: 'Chahro/WN1O2P3L/TV', duration: '7 أيام', tier: 'common' },
+
+        // --- 15 CODES - 1 MONTH (Rare) ---
+        { code: 'Chahro/M1A2B3C4/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M5D6E7F8/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M9G0H1I2/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M3J4K5L6/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M7M8N9O0/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M1P2Q3R4/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M5S6T7U8/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M9V0W1X2/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M3Y4Z5A6/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M7B8C9D0/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M2E3F4G5/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M6H7I8J9/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M0K1L2M3/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M4N5O6P7/TV', duration: 'شهر واحد', tier: 'rare' },
+        { code: 'Chahro/M8Q9R0S1/TV', duration: 'شهر واحد', tier: 'rare' },
+
+        // --- 5 CODES - 3 MONTHS (Legendary) ---
+        { code: 'Chahro/QPRO1111/TV', duration: '3 أشهر', tier: 'epic' },
+        { code: 'Chahro/QGOLD222/TV', duration: '3 أشهر', tier: 'epic' },
+        { code: 'Chahro/QULTRA33/TV', duration: '3 أشهر', tier: 'epic' },
+        { code: 'Chahro/QMASTER4/TV', duration: '3 أشهر', tier: 'epic' },
+        { code: 'Chahro/QVIPCODE/TV', duration: '3 أشهر', tier: 'epic' }
+    ];
+
+    const shuffleArray = (array) => {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    };
+
+    const initializeCodes = () => {
+        masterCodes = [...predefinedCodes];
+        shuffleArray(masterCodes);
+    };
+
+    const typeCodeEffect = (code, callback) => {
+        let i = 0;
+        codeDisplay.textContent = '';
+        clearInterval(typingInterval);
+        typingInterval = setInterval(() => {
+            if (i < code.length) {
+                codeDisplay.textContent += code.charAt(i);
+                i++;
+            } else {
+                clearInterval(typingInterval);
+                if (callback) callback();
+            }
+        }, 50);
+    };
+
+    generateBtn.addEventListener('click', () => {
+        if (generateBtn.disabled) return;
+
+        if (nextCodeIndex >= masterCodes.length) {
+            codeDisplay.textContent = "جميع الأكواد نفذت!";
+            winMessage.classList.remove('visible');
+            tryAgainMessage.textContent = 'تابعنا للحصول على أكواد جديدة قريباً.';
+            generateBtn.disabled = true;
+            copyBtn.disabled = true;
+            generateBtnText.innerHTML = '<i data-feather="slash"></i>لا توجد أكواد';
+            feather.replace();
+            return;
+        }
+
+        generateBtn.disabled = true;
+        copyBtn.disabled = true;
+        codeDisplay.classList.remove('has-code', 'tier-epic'); // Reset classes
+        winMessage.classList.remove('visible', 'tier-common', 'tier-rare', 'tier-epic');
+        tryAgainMessage.textContent = '';
+        generateBtnText.classList.add('hidden');
+        generateSpinner.classList.remove('hidden');
+        progressBar.style.transition = 'none';
+        progressBar.style.width = '0%';
+        
+        progressBar.offsetHeight;
+        progressBar.style.transition = `width ${generationDuration / 1000}s linear`;
+        progressBar.style.width = '100%';
+
+        setTimeout(() => {
+            const win = masterCodes[nextCodeIndex];
+            
+            typeCodeEffect(win.code, () => {
+                codeDisplay.classList.add('has-code');
+                copyBtn.disabled = false;
+                generateBtn.disabled = false;
+                generateSpinner.classList.add('hidden');
+                generateBtnText.classList.remove('hidden');
+
+                // -- New Win Messages --
+                let messageText = '';
+                if (win.tier === 'epic') {
+                    messageText = `حظ أسطوري! لقد فزت بالجائزة الكبرى، كود تفعيل لمدة ${win.duration}! استمتع!`;
+                    codeDisplay.classList.add('tier-epic'); // Add epic class for special glow
+                } else if (win.tier === 'rare') {
+                    messageText = `رائع! حظك جيد اليوم، لقد فزت بكود نادر لمدة ${win.duration}!`;
+                } else {
+                    messageText = `تهانينا! لقد حصلت على كود تفعيل لمدة ${win.duration}.`;
+                }
+                
+                winMessage.textContent = messageText;
+                winMessage.classList.add(`tier-${win.tier}`, 'visible');
+
+                tryAgainMessage.textContent = 'يمكنك المحاولة مجدداً بعد انتهاء صلاحية هذا الكود.';
+                nextCodeIndex++;
+
+                if (nextCodeIndex >= masterCodes.length) {
+                    generateBtn.disabled = true;
+                    generateBtnText.innerHTML = '<i data-feather="slash"></i>لا توجد أكواد';
+                    feather.replace();
+                }
+            });
+
+        }, generationDuration);
+    });
+
+    copyBtn.addEventListener('click', () => {
+        const codeToCopy = codeDisplay.textContent;
+        if (codeToCopy && codeDisplay.classList.contains('has-code')) {
+            navigator.clipboard.writeText(codeToCopy).then(() => {
+                copyBtnText.textContent = 'تم النسخ!';
+                copyBtn.classList.add('copied');
+                setTimeout(() => {
+                    copyBtnText.textContent = 'نسخ';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    });
+
+    initializeCodes();
+    feather.replace();
+});
+</script>
+</body>
+</html>
